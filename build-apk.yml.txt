@@ -1,0 +1,50 @@
+name: Build Android APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Установка зависимостей
+        run: npm install --no-audit --no-fund
+
+      - name: Сборка стилей (Tailwind)
+        run: npm run build:css
+
+      - name: Платформа Android (если папки android/ ещё нет)
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+
+      - name: Разрешения и сеть в манифесте
+        run: python3 scripts/patch_android.py
+
+      - name: Синхронизация фронтенда с Android
+        run: npx cap sync android
+
+      - name: Сборка debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Выложить APK как artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

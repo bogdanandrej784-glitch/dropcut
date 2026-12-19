@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#12081f">
+  <title>Аниме-эдит</title>
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-ink text-mist">
+<div class="mx-auto flex min-h-screen max-w-md flex-col">
+
+  <header class="topbar sticky top-0 z-20 flex items-center justify-between bg-ink/90 px-4 pb-3 backdrop-blur">
+    <h1 id="screen-title" class="text-xl font-semibold tracking-tight text-white">Загрузка и трек</h1>
+    <button id="dot-btn" class="flex items-center gap-2 rounded-full border border-edge px-3 py-1.5 text-sm text-dim" aria-label="Сервер">
+      <span id="server-dot" class="dot"></span><span id="server-state">сервер</span>
+    </button>
+  </header>
+
+  <main class="flex-1 px-4 pb-32 pt-2">
+
+    <!-- ВКЛАДКА 1 -->
+    <section id="tab-1" class="tab space-y-4">
+      <div class="card" id="server-card" hidden>
+        <h2 class="card-title">Сервер обработки</h2>
+        <input id="backend" type="url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false"
+               placeholder="https://ваш-сервер.onrender.com" class="field mt-3">
+        <button id="server-check" class="btn-ghost mt-3 w-full">Проверить связь</button>
+        <p id="server-note" class="mt-2 text-sm text-dim">Адрес хранится на телефоне — пересобирать APK не нужно.</p>
+      </div>
+
+      <div class="card">
+        <div class="flex items-baseline justify-between">
+          <h2 class="card-title">Аниме-клипы</h2>
+          <span id="clip-count" class="text-sm text-dim">0 из 12 · минимум 2</span>
+        </div>
+        <ul id="clip-list" class="mt-3 space-y-2"></ul>
+        <label class="btn-soft mt-3 w-full cursor-pointer">
+          Добавить из галереи
+          <input id="clip-input" type="file" accept="video/*" multiple class="sr-only">
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Трек</h2>
+        <p id="track-name" class="mt-2 truncate text-sm text-dim">MP3 или MP4-референс — звук возьмём автоматически</p>
+        <div class="mt-3 flex gap-2">
+          <label class="btn-soft flex-1 cursor-pointer">
+            Выбрать трек
+            <input id="track-input" type="file" accept="audio/*,video/mp4,.mp3,.m4a,.wav,.mp4" class="sr-only">
+          </label>
+          <button id="track-clear" class="btn-ghost" hidden aria-label="Убрать трек">✕</button>
+        </div>
+      </div>
+
+      <div class="card space-y-4">
+        <div>
+          <h2 class="card-title">Формат</h2>
+          <div class="seg mt-2" data-k="format">
+            <button data-v="9:16">9:16 · 1080×1920</button>
+            <button data-v="1:1">1:1 · 1080×1080</button>
+          </div>
+        </div>
+        <div>
+          <h2 class="card-title">Сколько вариантов</h2>
+          <div class="seg mt-2" data-k="variants">
+            <button data-v="1">1</button><button data-v="3">3</button><button data-v="5">5</button>
+          </div>
+          <p class="mt-2 text-sm text-dim">В каждом варианте другой порядок клипов и другие акценты на битах.</p>
+        </div>
+      </div>
+
+      <button id="go" class="cta">Обработать видео</button>
+
+      <div id="progress-card" class="card" hidden>
+        <div class="flex items-end justify-between">
+          <p id="status" class="text-base text-white">Подготовка…</p>
+          <p id="pct" class="text-2xl font-semibold tabular-nums text-lilac">0%</p>
+        </div>
+        <div class="bar mt-3"><i id="bar"></i></div>
+      </div>
+
+      <div id="error-card" class="rounded-2xl border border-rose/40 bg-rose/10 p-4 text-rose" hidden></div>
+    </section>
+
+    <!-- ВКЛАДКА 2 -->
+    <section id="tab-2" class="tab space-y-4" hidden>
+      <div class="card">
+        <div id="pv" class="pv" data-fmt="9:16">
+          <video id="pv-video" muted playsinline preload="metadata"></video>
+          <div class="pv-vig"></div>
+          <div id="pv-text" class="pv-text"></div>
+          <div id="pv-sub" class="pv-sub">ДВА СЛОВА</div>
+          <div id="pv-wm" class="pv-wm" data-pos="tl"></div>
+          <span class="pv-tag">ПРЕДПРОСМОТР</span>
+        </div>
+        <p class="mt-3 text-center text-sm text-dim">Так лягут текст, субтитры и водяной знак</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Пресет</h2>
+        <div class="seg mt-2" data-k="style">
+          <button data-v="mono_drop">Ч/Б дроп</button>
+          <button data-v="voice_drop_shake">Интро + дроп</button>
+        </div>
+      </div>
+
+      <div class="card divide-y divide-edge/70">
+        <label class="row"><span>Ч/Б + контраст</span><input type="checkbox" class="sw" data-k="bw"></label>
+        <label class="row"><span>Виньетка и зерно</span><input type="checkbox" class="sw" data-k="vignette_grain"></label>
+        <label class="row"><span>Вспышка на дропе</span><input type="checkbox" class="sw" data-k="flash"></label>
+        <label class="row"><span>Зум + тряска на битах</span><input type="checkbox" class="sw" data-k="zoom_shake"></label>
+        <label class="row"><span>Интро 180°</span><input type="checkbox" class="sw" data-k="flip_intro"></label>
+        <label class="row"><span>Уход в чёрный</span><input type="checkbox" class="sw" data-k="outro_black"></label>
+        <label class="row"><span>Рандом (антишаблон)</span><input type="checkbox" class="sw" data-k="random"></label>
+      </div>
+
+      <div class="card">
+        <label class="row !px-0 !pt-0"><span class="card-title">Текст на интро</span><input type="checkbox" class="sw" data-k="intro_enabled"></label>
+        <input id="intro-text" data-k="intro_text" maxlength="28" class="field mt-1" placeholder="NO MORE DREAMING">
+      </div>
+
+      <div class="card">
+        <label class="row !px-0 !pt-0"><span class="card-title">Водяной знак</span><input type="checkbox" class="sw" data-k="wm_enabled"></label>
+        <input data-k="wm_text" maxlength="32" class="field mt-1" placeholder="@ваш_ник">
+        <label class="mt-4 block text-sm text-dim">Прозрачность
+          <input type="range" min="0.1" max="1" step="0.05" class="range mt-2" data-k="wm_opacity">
+        </label>
+        <div class="seg mt-4" data-k="wm_pos">
+          <button data-v="tl">↖</button><button data-v="tr">↗</button><button data-v="c">●</button>
+          <button data-v="bl">↙</button><button data-v="br">↘</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="row !px-0 !py-0"><span class="card-title">Авто-субтитры</span><input type="checkbox" class="sw" data-k="subtitles"></label>
+        <p class="mt-2 text-sm text-dim">Чёрная плашка по 1–2 слова внизу. Работает, если в треке есть речь и на сервере включён faster-whisper.</p>
+      </div>
+
+      <button id="to-tab1" class="cta">К загрузке и обработке</button>
+    </section>
+
+    <!-- ВКЛАДКА 3 -->
+    <section id="tab-3" class="tab space-y-4" hidden>
+      <div id="empty" class="card text-center">
+        <p class="text-white">Готовых эдитов пока нет</p>
+        <p class="mt-1 text-sm text-dim">Загрузите клипы и трек на первой вкладке — результат появится здесь.</p>
+        <button id="empty-go" class="btn-soft mt-4 w-full">Перейти к загрузке</button>
+      </div>
+      <div id="done" hidden class="space-y-4">
+        <div id="warns" class="space-y-2"></div>
+        <video id="player" class="w-full rounded-2xl bg-black" controls playsinline preload="metadata"></video>
+        <ul id="cards" class="space-y-3"></ul>
+        <button id="cleanup" class="btn-ghost w-full">Очистить временные файлы на сервере</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar fixed inset-x-0 bottom-0 z-30">
+    <div class="mx-auto grid max-w-md grid-cols-3 gap-1 px-3 pt-2">
+      <button class="tabbtn" data-tab="1"><b>1</b>Загрузка</button>
+      <button class="tabbtn" data-tab="2"><b>2</b>Монтаж</button>
+      <button class="tabbtn" data-tab="3"><b>3</b>Готово</button>
+    </div>
+  </nav>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

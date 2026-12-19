@@ -1,0 +1,19 @@
+{
+  "id": "mono_drop",
+  "name": "Атмосферный ч/б дроп",
+  "defaults": {
+    "bw": true, "vignette_grain": true, "flash": false, "zoom_shake": true,
+    "flip_intro": true, "outro_black": true,
+    "intro_text": {"enabled": true, "text": "NO MORE DREAMING"}
+  },
+  "intro": {"target_seconds": 6.0, "max_clips": 2, "slow_zoom": 0.06, "fade": 0.6, "flip_seconds": 0.9, "text_in": 0.8, "text_gap": 0.15},
+  "body": {"max_seconds": 18.0, "cut_pattern": [2, 2, 1, 2, 1, 4], "min_cut": 0.28, "accent": "glitch_zoom", "accent_prob": 0.6, "accent_first": true, "drift_zoom": 0.0},
+  "outro": {"seconds": 1.4},
+  "text": {"size_ratio": 0.062, "thin": true},
+  "grade_bw": "hue=s=0,eq=contrast=1.22:brightness=-0.02:gamma=0.95,curves=all='0/0.07 0.5/0.5 1/0.93',colorbalance=bs=0.05:bm=0.03",
+  "grade_color": "eq=contrast=1.12:saturation=0.85:gamma=0.97",
+  "vignette": "vignette=angle=0.6",
+  "grain": "noise=alls=10:allf=t+u",
+  "captions": ["тишина перед дропом 🖤", "когда бит ломает тишину", "чёрно-белый мир и один дроп", "смотри до дропа 🎧"],
+  "hashtags": ["#mono", "#blackandwhite", "#aesthetic", "#animesad", "#dropedit"]
+}

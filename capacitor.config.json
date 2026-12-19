@@ -1,0 +1,7 @@
+{
+  "appId": "com.animeedit.mvp",
+  "appName": "Аниме-эдит",
+  "webDir": "frontend",
+  "server": { "androidScheme": "http", "cleartext": true },
+  "android": { "allowMixedContent": true }
+}

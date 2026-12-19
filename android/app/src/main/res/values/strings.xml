@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Аниме-эдит</string>
+    <string name="title_activity_main">Аниме-эдит</string>
+    <string name="package_name">com.animeedit.mvp</string>
+    <string name="custom_url_scheme">com.animeedit.mvp</string>
+</resources>

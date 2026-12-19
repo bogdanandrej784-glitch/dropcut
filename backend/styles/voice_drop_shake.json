@@ -1,0 +1,19 @@
+{
+  "id": "voice_drop_shake",
+  "name": "Интро + дроп",
+  "defaults": {
+    "bw": false, "vignette_grain": false, "flash": true, "zoom_shake": true,
+    "flip_intro": false, "outro_black": true,
+    "intro_text": {"enabled": false, "text": "WAIT FOR IT"}
+  },
+  "intro": {"target_seconds": 5.0, "max_clips": 2, "slow_zoom": 0.04, "fade": 0.5, "flip_seconds": 0.8, "text_in": 0.6, "text_gap": 0.15},
+  "body": {"max_seconds": 20.0, "cut_pattern": [1, 1, 1, 2, 1, 1, 2], "min_cut": 0.22, "accent": "shake_zoom", "accent_prob": 0.7, "accent_first": true, "drift_zoom": 0.05},
+  "outro": {"seconds": 1.2},
+  "text": {"size_ratio": 0.066, "thin": true},
+  "grade_bw": "hue=s=0,eq=contrast=1.3:brightness=-0.02:gamma=0.95,curves=all='0/0.04 0.5/0.5 1/0.96'",
+  "grade_color": "eq=contrast=1.2:saturation=1.3:gamma=0.96,unsharp=5:5:0.7:5:5:0.0",
+  "vignette": "vignette=angle=0.5",
+  "grain": "noise=alls=8:allf=t+u",
+  "captions": ["голос → дроп → тряска 💥", "ждал этот дроп? 🔥", "не пропусти момент на бите", "аниме + бит = любовь 🎧"],
+  "hashtags": ["#animetiktok", "#animeamv", "#dropedit", "#shake", "#animeedits"]
+}
