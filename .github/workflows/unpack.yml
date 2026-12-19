@@ -1,0 +1,22 @@
+name: Unpack project
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          f=$(ls *.zip | head -1)
+          unzip -q "$f"
+          mv anime-edit-mvp/.github/workflows/build-apk.yml build-apk.yml.txt
+          rm -rf anime-edit-mvp/.github
+          cp -rT anime-edit-mvp .
+          rm -rf anime-edit-mvp "$f"
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "Unpack project"
+          git push
